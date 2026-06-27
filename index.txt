@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>差旅費申請表單</title>
+
+  <!-- SheetJS / xlsx.js -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Microsoft JhengHei", "Noto Sans TC", Arial, sans-serif;
+      background: #f4f6f8;
+      color: #1f2933;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 24px;
+      font-size: 28px;
+      color: #102a43;
+      text-align: center;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 20px;
+      color: #243b53;
+      border-left: 5px solid #2f80ed;
+      padding-left: 10px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(16, 42, 67, 0.08);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #334e68;
+    }
+
+    .required::after {
+      content: " *";
+      color: #d64545;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #bcccdc;
+      border-radius: 6px;
+      font-size: 14px;
+      background: #ffffff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #2f80ed;
+      box-shadow: 0 0 0 2px rgba(47, 128, 237, 0.16);
+    }
+
+    textarea {
+      min-height: 72px;
+      resize: vertical;
+    }
+
+    .full {
+      grid-column: span 4;
+    }
+
+    .readonly-field {
+      background: #eef2f7;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      border: 1px solid #d9e2ec;
+      padding: 8px;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f0f4f8;
+      color: #243b53;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    td input,
+    td select {
+      border: 1px solid #d9e2ec;
+      padding: 7px 8px;
+    }
+
+    .amount {
+      text-align: right;
+    }
+
+    .table-actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    button:hover {
+      opacity: 0.88;
+    }
+
+    .btn-primary {
+      background: #2f80ed;
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: #52606d;
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: #d64545;
+      color: #ffffff;
+      padding: 7px 10px;
+    }
+
+    .btn-light {
+      background: #e4e7eb;
+      color: #1f2933;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid #d9e2ec;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .summary-box .label {
+      color: #52606d;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .summary-box .value {
+      font-size: 22px;
+      font-weight: 800;
+      text-align: right;
+      color: #102a43;
+    }
+
+    .summary-box.total {
+      background: #e6f0ff;
+      border-color: #2f80ed;
+    }
+
+    .summary-box.total .value {
+      color: #1c64c7;
+      font-size: 26px;
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .error-box {
+      display: none;
+      background: #fff5f5;
+      border: 1px solid #f5b5b5;
+      color: #9b1c1c;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .success-box {
+      display: none;
+      background: #f0fff4;
+      border: 1px solid #9ae6b4;
+      color: #276749;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .small-note {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #627d98;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    @media (max-width: 1024px) {
+      .grid,
+      .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .full {
+        grid-column: span 2;
+      }
+
+      table {
+        min-width: 900px;
+      }
+
+      .table-wrapper {
+        overflow-x: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px;
+      }
+
+      .grid,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .full {
+        grid-column: span 1;
+      }
+
+      .footer-actions {
+        justify-content: stretch;
+      }
+
+      .footer-actions button,
+      .table-actions button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>差旅費申請表單</h1>
+
+    <div id="errorBox" class="error-box"></div>
+    <div id="successBox" class="success-box"></div>
+
+    <form id="travelExpenseForm">
+      <!-- 一、申請人基本資料 -->
+      <section class="card">
+        <h2>一、申請人基本資料</h2>
+
+        <div class="grid">
+          <div class="form-group">
+            <label for="applyDate">申請日期</label>
+            <input type="date" id="applyDate" />
+          </div>
+
+          <div class="form-group">
+            <label for="applicantName" class="required">申請人姓名</label>
+            <input type="text" id="applicantName" placeholder="例如：王小明" />
+          </div>
+
+          <div class="form-group">
+            <label for="employeeId" class="required">員工編號</label>
+            <input type="text" id="employeeId" placeholder="例如：E00123" />
+          </div>
+
+          <div class="form-group">
+            <label for="department" class="required">部門</label>
+            <input type="text" id="department" placeholder="例如：業務部" />
+          </div>
+
+          <div class="form-group">
+            <label for="jobTitle">職稱</label>
+            <input type="text" id="jobTitle" placeholder="例如：工程師" />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">聯絡電話</label>
+            <input type="tel" id="phone" placeholder="例如：0912-345-678" />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="例如：user@example.com" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、出差資訊 -->
+      <section class="card">
+        <h2>二、出差資訊</h2>
+
+        <div class="grid">
+          <div class="form-group">
+            <label for="destination" class="required">出差地點</label>
+            <input type="text" id="destination" placeholder="例如：東京、大阪、台北" />
+          </div>
+
+          <div class="form-group">
+            <label for="startDate" class="required">出差開始日期</label>
+            <input type="date" id="startDate" />
+          </div>
+
+          <div class="form-group">
+            <label for="endDate" class="required">出差結束日期</label>
+            <input type="date" id="endDate" />
+          </div>
+
+          <div class="form-group">
+            <label for="tripDays">出差天數</label>
+            <input type="text" id="tripDays" class="readonly-field" readonly value="0 天" />
+          </div>
+
+          <div class="form-group">
+            <label for="customerName">客戶名稱或拜訪單位</label>
+            <input type="text" id="customerName" placeholder="例如：ABC 客戶" />
+          </div>
+
+          <div class="form-group">
+            <label for="projectName">專案名稱或專案代號</label>
+            <input type="text" id="projectName" placeholder="例如：PRJ-2026-001" />
+          </div>
+
+          <div class="form-group full">
+            <label for="tripPurpose" class="required">出差目的</label>
+            <textarea id="tripPurpose" placeholder="請說明出差目的，例如：客戶拜訪、設備安裝、技術支援、專案會議等"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、交通費明細 -->
+      <section class="card">
+        <h2>三、交通費明細</h2>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 130px;">日期</th>
+                <th>起點</th>
+                <th>終點</th>
+                <th style="width: 140px;">交通工具</th>
+                <th>說明</th>
+                <th style="width: 140px;">金額</th>
+                <th style="width: 80px;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="transportBody"></tbody>
+          </table>
+        </div>
+
+        <div class="table-actions">
+          <button type="button" class="btn-secondary" onclick="addTransportRow()">新增一筆交通費</button>
+        </div>
+      </section>
+
+      <!-- 四、住宿費明細 -->
+      <section class="card">
+        <h2>四、住宿費明細</h2>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 130px;">入住日期</th>
+                <th style="width: 130px;">退房日期</th>
+                <th>飯店名稱</th>
+                <th>地點</th>
+                <th style="width: 130px;">每晚金額</th>
+                <th style="width: 90px;">晚數</th>
+                <th style="width: 130px;">小計</th>
+                <th style="width: 80px;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="lodgingBody"></tbody>
+          </table>
+        </div>
+
+        <div class="table-actions">
+          <button type="button" class="btn-secondary" onclick="addLodgingRow()">新增一筆住宿費</button>
+        </div>
+      </section>
+
+      <!-- 五、膳食費與其他費用 -->
+      <section class="card">
+        <h2>五、膳食費與其他費用</h2>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 130px;">日期</th>
+                <th style="width: 150px;">費用類別</th>
+                <th>說明</th>
+                <th style="width: 140px;">金額</th>
+                <th style="width: 80px;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="otherBody"></tbody>
+          </table>
+        </div>
+
+        <div class="table-actions">
+          <button type="button" class="btn-secondary" onclick="addOtherRow()">新增一筆其他費用</button>
+        </div>
+      </section>
+
+      <!-- 六、費用總計 -->
+      <section class="card">
+        <h2>六、費用總計</h2>
+
+        <div class="summary-grid">
+          <div class="summary-box">
+            <div class="label">交通費總計</div>
+            <div class="value" id="transportTotal">NT$ 0</div>
+          </div>
+
+          <div class="summary-box">
+            <div class="label">住宿費總計</div>
+            <div class="value" id="lodgingTotal">NT$ 0</div>
+          </div>
+
+          <div class="summary-box">
+            <div class="label">膳食與其他費用總計</div>
+            <div class="value" id="otherTotal">NT$ 0</div>
+          </div>
+
+          <div class="summary-box total">
+            <div class="label">申請總金額</div>
+            <div class="value" id="grandTotal">NT$ 0</div>
+          </div>
+        </div>
+
+        <div class="small-note">
+          金額將於輸入或修改後自動更新。住宿費晚數以「退房日期 - 入住日期」計算。
+        </div>
+
+        <div class="footer-actions">
+          <button type="button" class="btn-light" onclick="clearForm()">清除表單</button>
+          <button type="button" class="btn-primary" onclick="exportExcel()">匯出 Excel</button>
+        </div>
+      </section>
+    </form>
+  </div>
+
+  <script>
+    const currencyFormatter = new Intl.NumberFormat("zh-TW", {
+      style: "currency",
+      currency: "TWD",
+      maximumFractionDigits: 0
+    });
+
+    const requiredFields = [
+      { id: "applicantName", name: "申請人姓名" },
+      { id: "employeeId", name: "員工編號" },
+      { id: "department", name: "部門" },
+      { id: "destination", name: "出差地點" },
+      { id: "tripPurpose", name: "出差目的" },
+      { id: "startDate", name: "出差開始日期" },
+      { id: "endDate", name: "出差結束日期" }
+    ];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setDefaultApplyDate();
+
+      addTransportRow();
+      addLodgingRow();
+      addOtherRow();
+
+      document.getElementById("startDate").addEventListener("change", updateTripDays);
+      document.getElementById("endDate").addEventListener("change", updateTripDays);
+
+      document.getElementById("travelExpenseForm").addEventListener("input", () => {
+        updateTripDays();
+        updateTotals();
+        hideMessages();
+      });
+
+      document.getElementById("travelExpenseForm").addEventListener("change", () => {
+        updateTripDays();
+        updateTotals();
+        hideMessages();
+      });
+    });
+
+    function setDefaultApplyDate() {
+      document.getElementById("applyDate").value = getTodayString();
+    }
+
+    function getTodayString() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function getDateCompactString(dateString) {
+      if (!dateString) return "";
+      return dateString.replaceAll("-", "");
+    }
+
+    function toNumber(value) {
+      const n = Number(value);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function formatCurrency(value) {
+      return currencyFormatter.format(Math.round(value || 0));
+    }
+
+    function getDaysInclusive(startDate, endDate) {
+      if (!startDate || !endDate) return 0;
+
+      const start = new Date(startDate);
+      const end = new Date(endDate);
+
+      if (end < start) return 0;
+
+      const diffMs = end - start;
+      return Math.floor(diffMs / 86400000) + 1;
+    }
+
+    function getNights(checkIn, checkOut) {
+      if (!checkIn || !checkOut) return 0;
+
+      const start = new Date(checkIn);
+      const end = new Date(checkOut);
+
+      if (end <= start) return 0;
+
+      const diffMs = end - start;
+      return Math.floor(diffMs / 86400000);
+    }
+
+    function updateTripDays() {
+      const startDate = document.getElementById("startDate").value;
+      const endDate = document.getElementById("endDate").value;
+      const days = getDaysInclusive(startDate, endDate);
+
+      document.getElementById("tripDays").value = `${days} 天`;
+    }
+
+    function addTransportRow(data = {}) {
+      const tbody = document.getElementById("transportBody");
+      const tr = document.createElement("tr");
+
+      tr.innerHTML = `
+        <td><input type="date" class="transport-date" value="${data.date || ""}"></td>
+        <td><input type="text" class="transport-from" placeholder="起點" value="${data.from || ""}"></td>
+        <td><input type="text" class="transport-to" placeholder="終點" value="${data.to || ""}"></td>
+        <td>
+          <select class="transport-type">
+            ${getTransportOptions(data.type)}
+          </select>
+        </td>
+        <td><input type="text" class="transport-note" placeholder="說明" value="${data.note || ""}"></td>
+        <td><input type="number" min="0" step="1" class="transport-amount amount" placeholder="0" value="${data.amount || ""}"></td>
+        <td class="text-center">
+          <button type="button" class="btn-danger" onclick="deleteRow(this)">刪除</button>
+        </td>
+      `;
+
+      tbody.appendChild(tr);
+      updateTotals();
+    }
+
+    function getTransportOptions(selected = "") {
+      const options = ["", "高鐵", "火車", "捷運", "公車", "計程車", "飛機", "自駕", "租車", "其他"];
+      return options.map(item => {
+        const label = item || "請選擇";
+        const isSelected = item === selected ? "selected" : "";
+        return `<option value="${item}" ${isSelected}>${label}</option>`;
+      }).join("");
+    }
+
+    function addLodgingRow(data = {}) {
+      const tbody = document.getElementById("lodgingBody");
+      const tr = document.createElement("tr");
+
+      tr.innerHTML = `
+        <td><input type="date" class="lodging-checkin" value="${data.checkIn || ""}"></td>
+        <td><input type="date" class="lodging-checkout" value="${data.checkOut || ""}"></td>
+        <td><input type="text" class="lodging-hotel" placeholder="飯店名稱" value="${data.hotel || ""}"></td>
+        <td><input type="text" class="lodging-location" placeholder="地點" value="${data.location || ""}"></td>
+        <td><input type="number" min="0" step="1" class="lodging-rate amount" placeholder="0" value="${data.rate || ""}"></td>
+        <td class="text-center lodging-nights">0</td>
+        <td class="amount lodging-subtotal">NT$ 0</td>
+        <td class="text-center">
+          <button type="button" class="btn-danger" onclick="deleteRow(this)">刪除</button>
+        </td>
+      `;
+
+      tbody.appendChild(tr);
+      updateTotals();
+    }
+
+    function addOtherRow(data = {}) {
+      const tbody = document.getElementById("otherBody");
+      const tr = document.createElement("tr");
+
+      tr.innerHTML = `
+        <td><input type="date" class="other-date" value="${data.date || ""}"></td>
+        <td>
+          <select class="other-category">
+            ${getOtherCategoryOptions(data.category)}
+          </select>
+        </td>
+        <td><input type="text" class="other-note" placeholder="說明" value="${data.note || ""}"></td>
+        <td><input type="number" min="0" step="1" class="other-amount amount" placeholder="0" value="${data.amount || ""}"></td>
+        <td class="text-center">
+          <button type="button" class="btn-danger" onclick="deleteRow(this)">刪除</button>
+        </td>
+      `;
+
+      tbody.appendChild(tr);
+      updateTotals();
+    }
+
+    function getOtherCategoryOptions(selected = "") {
+      const options = ["", "早餐", "午餐", "晚餐", "客戶招待", "停車費", "通訊費", "雜支", "其他"];
+      return options.map(item => {
+        const label = item || "請選擇";
+        const isSelected = item === selected ? "selected" : "";
+        return `<option value="${item}" ${isSelected}>${label}</option>`;
+      }).join("");
+    }
+
+    function deleteRow(button) {
+      const tr = button.closest("tr");
+      const tbody = tr.parentElement;
+
+      if (tbody.children.length <= 1) {
+        tr.querySelectorAll("input").forEach(input => input.value = "");
+        tr.querySelectorAll("select").forEach(select => select.value = "");
+      } else {
+        tr.remove();
+      }
+
+      updateTotals();
+    }
+
+    function updateTotals() {
+      let transportTotal = 0;
+      let lodgingTotal = 0;
+      let otherTotal = 0;
+
+      document.querySelectorAll(".transport-amount").forEach(input => {
+        transportTotal += toNumber(input.value);
+      });
+
+      document.querySelectorAll("#lodgingBody tr").forEach(tr => {
+        const checkIn = tr.querySelector(".lodging-checkin").value;
+        const checkOut = tr.querySelector(".lodging-checkout").value;
+        const rate = toNumber(tr.querySelector(".lodging-rate").value);
+        const nights = getNights(checkIn, checkOut);
+        const subtotal = nights * rate;
+
+        tr.querySelector(".lodging-nights").textContent = nights;
+        tr.querySelector(".lodging-subtotal").textContent = formatCurrency(subtotal);
+        tr.querySelector(".lodging-subtotal").dataset.value = subtotal;
+
+        lodgingTotal += subtotal;
+      });
+
+      document.querySelectorAll(".other-amount").forEach(input => {
+        otherTotal += toNumber(input.value);
+      });
+
+      const grandTotal = transportTotal + lodgingTotal + otherTotal;
+
+      document.getElementById("transportTotal").textContent = formatCurrency(transportTotal);
+      document.getElementById("lodgingTotal").textContent = formatCurrency(lodgingTotal);
+      document.getElementById("otherTotal").textContent = formatCurrency(otherTotal);
+      document.getElementById("grandTotal").textContent = formatCurrency(grandTotal);
+
+      return {
+        transportTotal,
+        lodgingTotal,
+        otherTotal,
+        grandTotal
+      };
+    }
+
+    function validateForm() {
+      const errors = [];
+
+      requiredFields.forEach(field => {
+        const element = document.getElementById(field.id);
+        if (!element.value.trim()) {
+          errors.push(`${field.name}不可空白`);
+        }
+      });
+
+      const startDate = document.getElementById("startDate").value;
+      const endDate = document.getElementById("endDate").value;
+
+      if (startDate && endDate && new Date(endDate) < new Date(startDate)) {
+        errors.push("出差結束日期不可早於出差開始日期");
+      }
+
+      document.querySelectorAll('input[type="number"]').forEach(input => {
+        if (input.value !== "") {
+          const value = Number(input.value);
+          if (!Number.isFinite(value) || value < 0) {
+            errors.push("金額欄位只能輸入大於或等於 0 的數字");
+          }
+        }
+      });
+
+      document.querySelectorAll("#lodgingBody tr").forEach((tr, index) => {
+        const checkIn = tr.querySelector(".lodging-checkin").value;
+        const checkOut = tr.querySelector(".lodging-checkout").value;
+
+        if (checkIn && checkOut && new Date(checkOut) <= new Date(checkIn)) {
+          errors.push(`住宿費第 ${index + 1} 筆：退房日期必須晚於入住日期`);
+        }
+      });
+
+      if (errors.length > 0) {
+        showError(errors);
+        return false;
+      }
+
+      return true;
+    }
+
+    function showError(errors) {
+      const errorBox = document.getElementById("errorBox");
+      errorBox.innerHTML = `
+        <strong>請修正以下問題：</strong>
+        <ul>
+          ${errors.map(error => `<li>${error}</li>`).join("")}
+        </ul>
+      `;
+      errorBox.style.display = "block";
+      document.getElementById("successBox").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showSuccess(message) {
+      const successBox = document.getElementById("successBox");
+      successBox.textContent = message;
+      successBox.style.display = "block";
+      document.getElementById("errorBox").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function hideMessages() {
+      document.getElementById("errorBox").style.display = "none";
+      document.getElementById("successBox").style.display = "none";
+    }
+
+    function getBasicInfoRows() {
+      return [
+        ["欄位", "內容"],
+        ["申請日期", document.getElementById("applyDate").value],
+        ["申請人姓名", document.getElementById("applicantName").value.trim()],
+        ["員工編號", document.getElementById("employeeId").value.trim()],
+        ["部門", document.getElementById("department").value.trim()],
+        ["職稱", document.getElementById("jobTitle").value.trim()],
+        ["聯絡電話", document.getElementById("phone").value.trim()],
+        ["Email", document.getElementById("email").value.trim()]
+      ];
+    }
+
+    function getTripInfoRows() {
+      return [
+        ["欄位", "內容"],
+        ["出差地點", document.getElementById("destination").value.trim()],
+        ["出差目的", document.getElementById("tripPurpose").value.trim()],
+        ["出差開始日期", document.getElementById("startDate").value],
+        ["出差結束日期", document.getElementById("endDate").value],
+        ["出差天數", document.getElementById("tripDays").value],
+        ["客戶名稱或拜訪單位", document.getElementById("customerName").value.trim()],
+        ["專案名稱或專案代號", document.getElementById("projectName").value.trim()]
+      ];
+    }
+
+    function getTransportRows() {
+      const rows = [["日期", "起點", "終點", "交通工具", "說明", "金額"]];
+
+      document.querySelectorAll("#transportBody tr").forEach(tr => {
+        const row = [
+          tr.querySelector(".transport-date").value,
+          tr.querySelector(".transport-from").value.trim(),
+          tr.querySelector(".transport-to").value.trim(),
+          tr.querySelector(".transport-type").value,
+          tr.querySelector(".transport-note").value.trim(),
+          toNumber(tr.querySelector(".transport-amount").value)
+        ];
+
+        if (isMeaningfulRow(row)) rows.push(row);
+      });
+
+      return rows;
+    }
+
+    function getLodgingRows() {
+      const rows = [["入住日期", "退房日期", "飯店名稱", "地點", "每晚金額", "晚數", "小計"]];
+
+      document.querySelectorAll("#lodgingBody tr").forEach(tr => {
+        const checkIn = tr.querySelector(".lodging-checkin").value;
+        const checkOut = tr.querySelector(".lodging-checkout").value;
+        const rate = toNumber(tr.querySelector(".lodging-rate").value);
+        const nights = getNights(checkIn, checkOut);
+        const subtotal = nights * rate;
+
+        const row = [
+          checkIn,
+          checkOut,
+          tr.querySelector(".lodging-hotel").value.trim(),
+          tr.querySelector(".lodging-location").value.trim(),
+          rate,
+          nights,
+          subtotal
+        ];
+
+        if (isMeaningfulRow(row)) rows.push(row);
+      });
+
+      return rows;
+    }
+
+    function getOtherRows() {
+      const rows = [["日期", "費用類別", "說明", "金額"]];
+
+      document.querySelectorAll("#otherBody tr").forEach(tr => {
+        const row = [
+          tr.querySelector(".other-date").value,
+          tr.querySelector(".other-category").value,
+          tr.querySelector(".other-note").value.trim(),
+          toNumber(tr.querySelector(".other-amount").value)
+        ];
+
+        if (isMeaningfulRow(row)) rows.push(row);
+      });
+
+      return rows;
+    }
+
+    function getSummaryRows(totals) {
+      return [
+        ["項目", "金額"],
+        ["交通費總計", totals.transportTotal],
+        ["住宿費總計", totals.lodgingTotal],
+        ["膳食與其他費用總計", totals.otherTotal],
+        ["申請總金額", totals.grandTotal]
+      ];
+    }
+
+    function isMeaningfulRow(row) {
+      return row.some(value => {
+        if (typeof value === "number") return value > 0;
+        return String(value || "").trim() !== "";
+      });
+    }
+
+    function createWorksheet(rows, columnWidths = []) {
+      const worksheet = XLSX.utils.aoa_to_sheet(rows);
+
+      if (columnWidths.length > 0) {
+        worksheet["!cols"] = columnWidths.map(width => ({ wch: width }));
+      }
+
+      return worksheet;
+    }
+
+    function exportExcel() {
+      updateTripDays();
+      const totals = updateTotals();
+
+      if (!validateForm()) return;
+
+      const workbook = XLSX.utils.book_new();
+
+      const basicInfoSheet = createWorksheet(getBasicInfoRows(), [24, 40]);
+      const tripInfoSheet = createWorksheet(getTripInfoRows(), [24, 60]);
+      const transportSheet = createWorksheet(getTransportRows(), [14, 18, 18, 16, 32, 14]);
+      const lodgingSheet = createWorksheet(getLodgingRows(), [14, 14, 24, 18, 14, 10, 14]);
+      const otherSheet = createWorksheet(getOtherRows(), [14, 18, 36, 14]);
+      const summarySheet = createWorksheet(getSummaryRows(totals), [28, 18]);
+
+      XLSX.utils.book_append_sheet(workbook, basicInfoSheet, "申請基本資料");
+      XLSX.utils.book_append_sheet(workbook, tripInfoSheet, "出差資訊");
+      XLSX.utils.book_append_sheet(workbook, transportSheet, "交通費明細");
+      XLSX.utils.book_append_sheet(workbook, lodgingSheet, "住宿費明細");
+      XLSX.utils.book_append_sheet(workbook, otherSheet, "膳食與其他費用");
+      XLSX.utils.book_append_sheet(workbook, summarySheet, "費用總計");
+
+      const applicantName = sanitizeFileName(document.getElementById("applicantName").value.trim());
+      const dateText = getDateCompactString(document.getElementById("applyDate").value || getTodayString());
+      const fileName = `差旅費申請表_${applicantName}_${dateText}.xlsx`;
+
+      XLSX.writeFile(workbook, fileName);
+
+      showSuccess(`已匯出 Excel：${fileName}`);
+    }
+
+    function sanitizeFileName(name) {
+      return name.replace(/[\\/:*?"<>|]/g, "_") || "未命名";
+    }
+
+    function clearForm() {
+      const shouldClear = confirm("確定要清除整份表單？此操作無法復原。");
+      if (!shouldClear) return;
+
+      document.getElementById("travelExpenseForm").reset();
+
+      document.getElementById("transportBody").innerHTML = "";
+      document.getElementById("lodgingBody").innerHTML = "";
+      document.getElementById("otherBody").innerHTML = "";
+
+      setDefaultApplyDate();
+
+      addTransportRow();
+      addLodgingRow();
+      addOtherRow();
+
+      updateTripDays();
+      updateTotals();
+      hideMessages();
+    }
+  </script>
+</body>
+</html>

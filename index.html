@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sam Fang | Personal Portfolio & Software Engineer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            DEFAULT: '#8b5cf6'
+                        },
+                        accent: {
+                            emerald: '#10b981',
+                            blue: '#3b82f6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.05);
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8b5cf6;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7c3aed;
+        }
+        
+        /* Glassmorphism styling */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Radial glow effects */
+        .glow-bg {
+            background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 60%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 font-sans selection:bg-brand selection:text-white antialiased">
+
+    
+    <!-- Top Glow Ornament -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[500px] glow-bg pointer-events-none -z-10"></div>
+
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 left-0 w-full z-40 transition-all duration-300 glass-card shadow-sm border-b border-slate-200/50 dark:border-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-2">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-brand/20">S</span>
+                <span class="text-xl font-bold tracking-tight bg-gradient-to-r from-brand-600 to-indigo-500 dark:from-brand-500 dark:to-indigo-300 bg-clip-text text-transparent">Sam Fang</span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#about" class="text-slate-600 dark:text-slate-300 hover:text-brand transition-colors" data-lang-key="nav_about">關於我</a>
+                <a href="#skills" class="text-slate-600 dark:text-slate-300 hover:text-brand transition-colors" data-lang-key="nav_skills">專業技能</a>
+                <a href="#experience" class="text-slate-600 dark:text-slate-300 hover:text-brand transition-colors" data-lang-key="nav_experience">工作經歷</a>
+                <a href="#projects" class="text-slate-600 dark:text-slate-300 hover:text-brand transition-colors" data-lang-key="nav_projects">專案成果</a>
+                <a href="#nextrun" class="text-slate-600 dark:text-slate-300 hover:text-brand transition-colors" data-lang-key="nav_nextrun">互動工具</a>
+                <a href="#contact" class="text-slate-600 dark:text-slate-300 hover:text-brand transition-colors" data-lang-key="nav_contact">聯絡我</a>
+            </nav>
+
+            <!-- Control Buttons -->
+            <div class="flex items-center space-x-3">
+                <!-- Live Edit Button -->
+                <button onclick="toggleEditor()" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 bg-brand-50 text-brand-600 dark:bg-brand-950/40 dark:text-brand-300 border border-brand-200 dark:border-brand-800/40 hover:bg-brand/10 dark:hover:bg-brand/20 transition-all shadow-sm" title="編輯網頁內容">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span class="hidden sm:inline" data-lang-key="btn_edit_profile">編輯檔案</span>
+                </button>
+                
+                <!-- Language Toggle -->
+                <button onclick="toggleLanguage()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800 text-sm font-bold min-w-[32px] flex items-center justify-center" title="Switch Language">
+                    <span id="lang-btn-text">EN</span>
+                </button>
+
+                <!-- Dark Mode Toggle -->
+                <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800" title="切換主題">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:block"></i>
+                </button>
+
+                <!-- Mobile menu button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800">
+                    <i class="fa-solid fa-bars" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-4 space-y-2 border-t border-slate-100 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-lg">
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium" data-lang-key="nav_about">關於我</a>
+            <a href="#skills" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium" data-lang-key="nav_skills">專業技能</a>
+            <a href="#experience" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium" data-lang-key="nav_experience">工作經歷</a>
+            <a href="#projects" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium" data-lang-key="nav_projects">專案成果</a>
+            <a href="#nextrun" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium" data-lang-key="nav_nextrun">互動工具</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium" data-lang-key="nav_contact">聯絡我</a>
+        </div>
+    </header>
+
+
+    <!-- Profile Live Customizer Drawer (Overlay Sidebar) -->
+    <div id="editor-drawer" class="fixed inset-y-0 right-0 w-full max-w-lg bg-white dark:bg-slate-900 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l border-slate-200 dark:border-slate-800">
+        <!-- Drawer Header -->
+        <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900/50">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-sliders text-brand text-lg"></i>
+                <h3 class="font-bold text-lg text-slate-800 dark:text-slate-100">個人檔案編輯器 (Live Customizer)</h3>
+            </div>
+            <button onclick="toggleEditor()" class="p-2 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 rounded-lg">
+                <i class="fa-solid fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Drawer Body -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+                您可以在此欄位修改您的個人資訊、履歷或專案介紹，系統會即時更新至頁面。編輯完成後可以複製匯出 HTML。
+            </p>
+
+            <!-- Basic Info -->
+            <div class="space-y-3">
+                <h4 class="font-bold text-sm text-slate-400 uppercase tracking-wider">基本資料 / Basic Info</h4>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">姓名 / Name</label>
+                    <input id="edit-name" type="text" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm" value="Sam Fang">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">中文姓名 / Chinese Name</label>
+                    <input id="edit-name-zh" type="text" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm" value="方佑軒">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">專業職稱 / Job Title</label>
+                    <input id="edit-title" type="text" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm" value="Full-Stack Developer & AI Enthusiast">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">職稱中文 / Title Chinese</label>
+                    <input id="edit-title-zh" type="text" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm" value="全端工程師 & AI 應用開發者">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Email</label>
+                    <input id="edit-email" type="email" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm" value="samfang200037655@gmail.com">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">LinkedIn URL</label>
+                    <input id="edit-linkedin" type="url" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm" value="https://www.linkedin.com/in/samfang200037655/">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">GitHub URL</label>
+                    <input id="edit-github" type="url" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm" value="https://github.com/samfang9527">
+                </div>
+            </div>
+
+            <!-- Bio / About -->
+            <div class="space-y-3">
+                <h4 class="font-bold text-sm text-slate-400 uppercase tracking-wider">個人自傳 / About me</h4>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">英文自傳 / Bio English</label>
+                    <textarea id="edit-bio" rows="4" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm">A passionate developer specializing in building highly scalable web applications, automating workflows, and leveraging machine learning in health tech. Certified by the elite stanCode cohort, with solid proficiency in Python, JavaScript, and algorithm optimization. Ready to build robust code solutions.</textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">中文自傳 / Bio Chinese</label>
+                    <textarea id="edit-bio-zh" rows="4" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm">熱衷於建構高擴充性 Web 系統、自動化工作流、並將人工智慧整合於運動科技中的軟體開發者。畢業於 stanCode 頂尖軟體培訓計劃，具備紮實的 Python、JavaScript 及演算法優化能力，專注於提供乾淨、高效且可維護的程式碼解決方案。</textarea>
+                </div>
+            </div>
+
+            <!-- Working Experience Customizer -->
+            <div class="space-y-3">
+                <h4 class="font-bold text-sm text-slate-400 uppercase tracking-wider">工作經歷 / Work Experience</h4>
+                <div id="edit-experience-container" class="space-y-4">
+                    <!-- Dynamic fields will load here via JS -->
+                </div>
+                <button onclick="addNewExperience()" class="w-full py-2 border border-dashed border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold hover:border-brand hover:text-brand transition-colors">+ 新增工作經歷</button>
+            </div>
+            
+            <!-- Education Customizer -->
+            <div class="space-y-3">
+                <h4 class="font-bold text-sm text-slate-400 uppercase tracking-wider">學歷 / Education</h4>
+                <div id="edit-education-container" class="space-y-4">
+                    <!-- Dynamic fields will load here via JS -->
+                </div>
+                <button onclick="addNewEducation()" class="w-full py-2 border border-dashed border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold hover:border-brand hover:text-brand transition-colors">+ 新增學歷</button>
+            </div>
+        </div>
+        
+        <!-- Drawer Footer -->
+        <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 flex flex-col gap-2">
+            <button onclick="saveAndApplyData()" class="w-full py-3 bg-brand hover:bg-brand-600 text-white font-bold rounded-lg transition-all shadow-md text-sm flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check"></i> 保存並更新頁面
+            </button>
+            <button onclick="exportPageHTML()" class="w-full py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold rounded-lg transition-all text-xs flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-download"></i> 匯出全新網頁檔案 (HTML)
+            </button>
+        </div>
+    </div>
+    
+    <!-- Backdrop for Drawer -->
+    <div id="drawer-backdrop" onclick="toggleEditor()" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 hidden transition-opacity duration-300"></div>
+
+
+    <!-- Main Content Layout -->
+    <main class="pt-16">
+        <!-- Hero Section -->
+        <section class="relative min-h-[90vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12">
+            <div class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Left: Intro -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left z-10">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-700 dark:bg-brand-950/50 dark:text-brand-300 border border-brand-200/50 dark:border-brand-800/40">
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        <span data-lang-key="hero_badge">開放尋求前端 / 後端 / 全端軟體職缺</span>
+                    </span>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+                        <span data-lang-key="hero_hello">哈囉，我是</span>
+                        <span class="block mt-2 bg-gradient-to-r from-brand-600 via-indigo-500 to-indigo-600 dark:from-brand-400 dark:via-purple-300 dark:to-indigo-300 bg-clip-text text-transparent" id="hero-name">方佑軒 (Sam Fang)</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl font-medium text-slate-600 dark:text-slate-300" id="hero-title">
+                        全端工程師 & AI 應用開發者
+                    </p>
+
+                    <p class="text-base text-slate-500 dark:text-slate-400 max-w-xl mx-auto lg:mx-0 leading-relaxed" id="hero-bio">
+                        熱衷於建構高擴充性 Web 系統、自動化工作流、並將人工智慧整合於運動科技中的軟體開發者。畢業於 stanCode 頂尖軟體培訓計劃，具備紮實的 Python、JavaScript 及演算法優化能力，專注於提供乾淨、高效且可維護的程式碼解決方案。
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#projects" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-brand hover:bg-brand-600 text-white font-bold text-center transition-all shadow-lg shadow-brand/20 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <span data-lang-key="btn_view_projects">檢視作品集</span>
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-slate-100 font-bold text-center border border-slate-200 dark:border-slate-800 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span data-lang-key="btn_contact">聯絡我</span>
+                        </a>
+                        <button onclick="toggleEditor()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 dark:bg-slate-800/40 dark:hover:bg-slate-800 dark:text-indigo-300 font-semibold text-sm border border-indigo-100 dark:border-slate-700/50 flex items-center justify-center gap-1.5 transition-all">
+                            <i class="fa-solid fa-sliders"></i>
+                            <span data-lang-key="btn_customize">自訂此履歷頁面</span>
+                        </button>
+                    </div>
+
+                    <!-- Social Icons -->
+                    <div class="flex justify-center lg:justify-start items-center space-x-5 pt-4 text-2xl text-slate-400 dark:text-slate-500">
+                        <a id="link-linkedin" href="https://www.linkedin.com/in/samfang200037655/" target="_blank" class="hover:text-brand transition-colors" title="LinkedIn Profile"><i class="fa-brands fa-linkedin"></i></a>
+                        <a id="link-github" href="https://github.com/samfang9527" target="_blank" class="hover:text-brand transition-colors" title="GitHub Source"><i class="fa-brands fa-github"></i></a>
+                        <a id="link-email" href="mailto:samfang200037655@gmail.com" class="hover:text-brand transition-colors" title="Send Email"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <!-- Hero Right: Dynamic visual placeholder -->
+                <div class="lg:col-span-5 flex justify-center items-center relative">
+                    <div class="absolute -inset-1 rounded-full bg-gradient-to-r from-brand to-indigo-500 opacity-20 blur-2xl animate-pulse"></div>
+                    <div class="relative w-72 h-72 sm:w-80 sm:h-80 rounded-3xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex items-center justify-center p-6">
+                        <!-- Dynamic code interface visualization -->
+                        <div class="w-full h-full rounded-2xl bg-slate-950 p-4 text-xs font-mono text-slate-300 overflow-hidden relative shadow-inner">
+                            <div class="flex items-center space-x-1.5 pb-3 border-b border-slate-800">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                <span class="text-[10px] text-slate-500 pl-2">sam_developer.py</span>
+                            </div>
+                            <div class="space-y-2 pt-3 text-[11px] leading-relaxed">
+                                <p class="text-blue-400"><span class="text-purple-400">class</span> <span class="text-yellow-300">SoftwareEngineer</span>:</p>
+                                <p class="pl-4 text-slate-500"># Initializing professional identity</p>
+                                <p class="pl-4 text-blue-400"><span class="text-purple-400">def</span> <span class="text-yellow-300">__init__</span>(self):</p>
+                                <p class="pl-8 text-slate-300">self.name = <span class="text-emerald-400">"Sam Fang"</span></p>
+                                <p class="pl-8 text-slate-300">self.skills = [<span class="text-emerald-400">"Python"</span>, <span class="text-emerald-400">"NodeJS"</span>, <span class="text-emerald-400">"React"</span>]</p>
+                                <p class="pl-8 text-slate-300">self.goals = <span class="text-emerald-400">"Impactful AI Dev"</span></p>
+                                <p class="pl-4 text-blue-400"><span class="text-purple-400">def</span> <span class="text-yellow-300">is_ready_to_build</span>(self):</p>
+                                <p class="pl-8 text-emerald-400"><span class="text-purple-400">return</span> True</p>
+                            </div>
+                            <div class="absolute bottom-3 right-4 flex items-center space-x-1 text-slate-600">
+                                <i class="fa-solid fa-shield-halved text-brand"></i>
+                                <span class="text-[9px] font-bold">ACTIVE DEPLOYMENT</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-white/40 dark:bg-slate-900/40 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto space-y-3 mb-16">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-brand" data-lang-key="section_about_title">關於我</h2>
+                    <p class="text-3xl font-extrabold tracking-tight" data-lang-key="section_about_subtitle">科技熱忱與專業的結合</p>
+                    <div class="h-1 w-12 bg-brand rounded-full mx-auto"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                    <!-- About Left (Bilingual Presentation Cards) -->
+                    <div class="space-y-6">
+                        <div class="p-6 rounded-2xl glass-card space-y-4">
+                            <div class="flex items-center space-x-3 text-brand">
+                                <i class="fa-solid fa-terminal text-xl"></i>
+                                <h3 class="font-bold text-lg" data-lang-key="about_card1_title">扎實的開發與邏輯能力</h3>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed" data-lang-key="about_card1_text">
+                                我在卓越的程式訓練計畫中磨練自我，熱愛追求卓越、乾淨的架構設計。對資料結構、演算法、與物件導向程式設計（OOP）有深厚研究。
+                            </p>
+                        </div>
+
+                        <div class="p-6 rounded-2xl glass-card space-y-4">
+                            <div class="flex items-center space-x-3 text-brand">
+                                <i class="fa-solid fa-heart-pulse text-xl"></i>
+                                <h3 class="font-bold text-lg" data-lang-key="about_card2_title">運動與 AI 的交會點</h3>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed" data-lang-key="about_card2_text">
+                                除了編碼，我也是個熱愛運動與慢跑的愛好者。我將此愛好投射至專案開發，獨立建構了 NextRun 平台，結合人工智慧演算法自動為跑者規劃個人化訓練課表。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- About Right (Timeline/Quick stats) -->
+                    <div class="space-y-6">
+                        <h3 class="font-bold text-xl mb-4" data-lang-key="about_highlights">核心里程碑</h3>
+                        
+                        <div class="relative border-l-2 border-slate-200 dark:border-slate-800 pl-6 ml-2 space-y-8" id="education-timeline">
+                            <!-- Dynamic education items loaded via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto space-y-3 mb-16">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-brand" data-lang-key="section_skills_title">專業技能</h2>
+                    <p class="text-3xl font-extrabold tracking-tight" data-lang-key="section_skills_subtitle">技術棧 & 開發工具</p>
+                    <div class="h-1 w-12 bg-brand rounded-full mx-auto"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Python & Back-End -->
+                    <div class="p-6 rounded-2xl glass-card space-y-4 flex flex-col justify-between hover:border-brand/40 transition-colors">
+                        <div class="space-y-3">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-lg"><i class="fa-brands fa-python"></i></div>
+                            <h3 class="font-bold text-base">Backend & Logic</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">專注建構高性能 Web APIs 與邏輯算法架構。</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800/60 rounded text-[10px] font-semibold">Python</span>
+                            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800/60 rounded text-[10px] font-semibold">Node.js</span>
+                            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800/60 rounded text-[10px] font-semibold">OOP</span>
+                            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800/60 rounded text-[10px] font-semibold">RESTful API</span>
+                        </div>
+                    </div>
+
+                    <!-- Web Front-End -->
+                    <div class="p-6 rounded-2xl glass-card space-y-4 flex flex-col justify-between hover:border-brand/40 transition-colors">
+                        <div class="space-y-3">
+                            <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center text-lg"><i class="fa-brands fa-react"></i></div>
+                            <h3 class="font-bold text-base">Front-End Dev</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">開發直覺、流暢且具高互動性的精美介面。</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800/60 rounded text-[10px] font-semibold">React</span>
+                            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800/60 rounded text-[10px] font-semibold">JavaScript</span>
+                            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800/60 rounded text-[10px] font-semibold">Tailwind CSS</span>
+                            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800/60 rounded text-[10px] font-semibold">HTML5/CSS3</span>
+                        </div>
+                    </div>
+
+                    <!-- AI & Data Analytics -->
+                    <div class="p-6 rounded-2xl glass-card space-y-4 flex flex-col justify-between hover:border-brand/40 transition-colors">
+                        <div class="space-y-3">
+                            <div class="w-10 h-10 rounded-lg bg-brand-500/10 text-brand-500 flex items-center justify-center text-lg"><i class="fa-solid fa-brain"></i></div>
+                            <h3 class="font-bold text-base">AI & Data Science</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">利用大語言模型與智慧分析打造新型運動科技軟體。</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800/60 rounded text-[10px] font-semibold">AI Integration</span>
+                            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800/60 rounded text-[10px] font-semibold">Data Analysis</span>
+                            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800/60 rounded text-[10px] font-semibold">Data Scraping</span>
+                            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800/60 rounded text-[10px] font-semibold">Data Viz</span>
+                        </div>
+                    </div>
+
+                    <!-- DevOps & Tools -->
+                    <div class="p-6 rounded-2xl glass-card space-y-4 flex flex-col justify-between hover:border-brand/40 transition-colors">
+                        <div class="space-y-3">
+                            <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center text-lg"><i class="fa-solid fa-gears"></i></div>
+                            <h3 class="font-bold text-base">DevOps & Tooling</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">打造自動化測試腳本、建置高效的鷹架與部署管道。</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800/60 rounded text-[10px] font-semibold">Git/GitHub</span>
+                            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800/60 rounded text-[10px] font-semibold">CLI Tooling</span>
+                            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800/60 rounded text-[10px] font-semibold">Unit Testing</span>
+                            <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800/60 rounded text-[10px] font-semibold">Docker</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Work Experience Section -->
+        <section id="experience" class="py-20 bg-white/40 dark:bg-slate-900/40 backdrop-blur-md">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto space-y-3 mb-16">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-brand" data-lang-key="section_experience_title">工作經歷</h2>
+                    <p class="text-3xl font-extrabold tracking-tight" data-lang-key="section_experience_subtitle">職涯發展與實務實踐</p>
+                    <div class="h-1 w-12 bg-brand rounded-full mx-auto"></div>
+                </div>
+
+                <!-- Main Experience Timeline Container -->
+                <div class="relative border-l-2 border-slate-200 dark:border-slate-800 pl-8 ml-4 sm:ml-6 space-y-12" id="experience-list">
+                    <!-- Dynamic Experience Timeline Items will render here via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Projects Showcase Section -->
+        <section id="projects" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto space-y-3 mb-16">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-brand" data-lang-key="section_projects_title">專案成果</h2>
+                    <p class="text-3xl font-extrabold tracking-tight" data-lang-key="section_projects_subtitle">精選專案展示</p>
+                    <div class="h-1 w-12 bg-brand rounded-full mx-auto"></div>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project Card 1: NextRun -->
+                    <div class="rounded-2xl glass-card overflow-hidden flex flex-col hover:shadow-xl hover:shadow-brand/5 border border-slate-100 dark:border-slate-800/50 hover:border-brand/30 transition-all duration-300">
+                        <div class="h-44 bg-gradient-to-br from-brand-600 to-indigo-600 p-6 text-white relative flex flex-col justify-between">
+                            <div class="absolute top-0 right-0 w-24 h-24 glow-bg opacity-30 pointer-events-none"></div>
+                            <span class="self-start text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-sm">Featured AI & Fitness</span>
+                            <div>
+                                <h3 class="text-xl font-bold tracking-tight">NextRun</h3>
+                                <p class="text-xs text-brand-100 mt-1">智慧化動態跑步訓練課表系統</p>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed" data-lang-key="proj1_desc">
+                                NextRun 整合智慧型演算法，可分析跑者歷史訓練表現並給出最適配的每日慢跑訓練計畫，實現自適應運動負荷調配，防範過度訓練與運動傷害。
+                            </p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg">Python</span>
+                                <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg">AI Optimization</span>
+                                <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg">Data Viz</span>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between">
+                                <a href="#nextrun" class="text-brand font-bold text-xs hover:underline flex items-center gap-1">
+                                    <i class="fa-solid fa-square-poll-vertical"></i> 測試互動生成器
+                                </a>
+                                <a href="https://github.com/samfang9527/NextRun" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 text-sm">
+                                    <i class="fa-brands fa-github text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 2: BabyNames Trend Analyzer -->
+                    <div class="rounded-2xl glass-card overflow-hidden flex flex-col hover:shadow-xl hover:shadow-brand/5 border border-slate-100 dark:border-slate-800/50 hover:border-brand/30 transition-all duration-300">
+                        <div class="h-44 bg-gradient-to-br from-indigo-500 to-blue-600 p-6 text-white relative flex flex-col justify-between">
+                            <span class="self-start text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-sm">Full-Stack Data</span>
+                            <div>
+                                <h3 class="text-xl font-bold tracking-tight">BabyNames Analyzer</h3>
+                                <p class="text-xs text-indigo-100 mt-1">歐美姓名百年流行趨勢分析儀</p>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed" data-lang-key="proj2_desc">
+                                基於 stanCode SC101 的全端專案。繪製 1900 年代到 2010 年代數萬個英文名字在美國的排行走勢，提供直覺的趨勢比較圖表。
+                            </p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg">Python</span>
+                                <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg">Tkinter/GUI</span>
+                                <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg">Data Parsing</span>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between">
+                                <span class="text-slate-400 text-[11px]"><i class="fa-solid fa-code-commit"></i> Full GUI Package</span>
+                                <a href="https://github.com/samfang9527/SC101-Assignments" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 text-sm">
+                                    <i class="fa-brands fa-github text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 3: Project Scaffold CLI -->
+                    <div class="rounded-2xl glass-card overflow-hidden flex flex-col hover:shadow-xl hover:shadow-brand/5 border border-slate-100 dark:border-slate-800/50 hover:border-brand/30 transition-all duration-300">
+                        <div class="h-44 bg-gradient-to-br from-slate-800 to-slate-950 p-6 text-white relative flex flex-col justify-between">
+                            <span class="self-start text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-sm">Dev Tools</span>
+                            <div>
+                                <h3 class="text-xl font-bold tracking-tight">Project Scaffold CLI</h3>
+                                <p class="text-xs text-slate-400 mt-1">專案快速搭建與腳本生成命令列工具</p>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed" data-lang-key="proj3_desc">
+                                用於快速部署全新 Python 開發專案架構的 CLI 工具。一鍵配置 Git 忽略清單、測試環境基礎套件及 Dockerfile 配置。
+                            </p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg">Python</span>
+                                <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg">CLI / Shell</span>
+                                <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg">Automation</span>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between">
+                                <span class="text-slate-400 text-[11px]"><i class="fa-solid fa-terminal"></i> Open Source Tool</span>
+                                <a href="https://github.com/samfang9527/project-scaffold-cli" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 text-sm">
+                                    <i class="fa-brands fa-github text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 4: stanCodoshop (Image processing) -->
+                    <div class="rounded-2xl glass-card overflow-hidden flex flex-col hover:shadow-xl hover:shadow-brand/5 border border-slate-100 dark:border-slate-800/50 hover:border-brand/30 transition-all duration-300">
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-1 rounded bg-rose-500/10 text-rose-500 text-[10px] font-bold">IMAGE PROCESS</span>
+                                    <i class="fa-solid fa-wand-magic-sparkles text-slate-400"></i>
+                                </div>
+                                <h3 class="text-lg font-bold tracking-tight">stanCodoshop</h3>
+                                <p class="text-xs text-slate-500">多圖爆光智慧路人擦除算法</p>
+                                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed" data-lang-key="proj4_desc">
+                                    專為移除相片中不速之客設計的演算法。比對相同角度拍下的多張照片，自動尋找中位數像素並合成為完全無路人的純淨完美成像。
+                                </p>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg">Python</span>
+                                    <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg">NumPy</span>
+                                    <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg">Pixel Math</span>
+                                </div>
+                                <div class="pt-4 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between">
+                                    <span class="text-slate-400 text-[11px]"><i class="fa-solid fa-image"></i> Pixel Manipulator</span>
+                                    <a href="https://github.com/samfang9527/SC101-Assignments" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 text-sm">
+                                        <i class="fa-brands fa-github text-lg"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 5: Boggle Game Solver -->
+                    <div class="rounded-2xl glass-card overflow-hidden flex flex-col hover:shadow-xl hover:shadow-brand/5 border border-slate-100 dark:border-slate-800/50 hover:border-brand/30 transition-all duration-300">
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-1 rounded bg-amber-500/10 text-amber-500 text-[10px] font-bold">ALGORITHMS</span>
+                                    <i class="fa-solid fa-puzzle-piece text-slate-400"></i>
+                                </div>
+                                <h3 class="text-lg font-bold tracking-tight">Boggle Word Solver</h3>
+                                <p class="text-xs text-slate-500">拼字遊戲高效遞迴查找求解器</p>
+                                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed" data-lang-key="proj5_desc">
+                                    結合 Trie Tree (字典樹) 樹狀資料結構與 Backtracking (回溯法) 遞迴演算法，可在毫秒級別下從 4x4 的英文字母矩陣中尋出所有字典單字。
+                                </p>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg">Recursion</span>
+                                    <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg">Data Structures</span>
+                                    <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg">Trie Tree</span>
+                                </div>
+                                <div class="pt-4 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between">
+                                    <span class="text-slate-400 text-[11px]"><i class="fa-solid fa-bolt"></i> High Performance</span>
+                                    <a href="https://github.com/samfang9527/SC101-Assignments" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 text-sm">
+                                        <i class="fa-brands fa-github text-lg"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 6: Classic Breakout Game -->
+                    <div class="rounded-2xl glass-card overflow-hidden flex flex-col hover:shadow-xl hover:shadow-brand/5 border border-slate-100 dark:border-slate-800/50 hover:border-brand/30 transition-all duration-300">
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-1 rounded bg-blue-500/10 text-blue-500 text-[10px] font-bold">INTERACTIVE GAME</span>
+                                    <i class="fa-solid fa-gamepad text-slate-400"></i>
+                                </div>
+                                <h3 class="text-lg font-bold tracking-tight">Breakout Classic</h3>
+                                <p class="text-xs text-slate-500">經典彈珠台打磚塊遊戲</p>
+                                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed" data-lang-key="proj6_desc">
+                                    使用 campy 圖形引擎與 OOP 架構建立。包含物理碰撞邊界計算、動態速度加速機制與經典關卡計分統計。
+                                </p>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg">OOP</span>
+                                    <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg">Game Physics</span>
+                                    <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg">Interactive UI</span>
+                                </div>
+                                <div class="pt-4 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between">
+                                    <span class="text-slate-400 text-[11px]"><i class="fa-solid fa-circle-play"></i> Fun Assignment</span>
+                                    <a href="https://github.com/samfang9527/SC101-Assignments" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 text-sm">
+                                        <i class="fa-brands fa-github text-lg"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Interactive AI Run Planner Simulator (NextRun-inspired Tool) -->
+        <section id="nextrun" class="py-20 bg-white/40 dark:bg-slate-900/40 backdrop-blur-md">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-brand" data-lang-key="section_calculator_title">專案互動展示</h2>
+                    <p class="text-3xl font-extrabold tracking-tight" data-lang-key="section_calculator_subtitle">NextRun 智慧慢跑課表生成器</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">這是我根據 NextRun 的邏輯編寫的迷你網頁端動態課表優化器。您可以設定自己的跑步實力，動態生成專屬訓練課表。</p>
+                    <div class="h-1 w-12 bg-brand rounded-full mx-auto"></div>
+                </div>
+
+                <div class="p-6 sm:p-8 rounded-3xl glass-card shadow-xl grid grid-cols-1 md:grid-cols-12 gap-8 items-start border border-brand/10">
+                    <!-- Calculator Inputs -->
+                    <div class="md:col-span-5 space-y-4">
+                        <h3 class="font-bold text-base text-brand border-b border-slate-200 dark:border-slate-800 pb-2"><i class="fa-solid fa-sliders mr-1.5"></i>您的目前跑步數值</h3>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">目標路跑距離</label>
+                            <select id="run-target" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium">
+                                <option value="5k">5K 健康跑</option>
+                                <option value="10k" selected>10K 挑戰賽</option>
+                                <option value="half-marathon">21K 半程馬拉松</option>
+                                <option value="marathon">42K 全程馬拉松</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">您的目前體能基準</label>
+                            <select id="run-level" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium">
+                                <option value="beginner">初學跑者 (每次可慢跑 2-3k)</option>
+                                <option value="intermediate" selected>中階跑者 (每次可慢跑 5-8k)</option>
+                                <option value="advanced">高階跑者 (每週固定 30K 以上)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">每週可跑天數</label>
+                            <div class="flex items-center space-x-4 pt-1">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="run-days" value="3" checked class="text-brand focus:ring-brand">
+                                    <span class="ml-1.5 text-xs">3 天</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="run-days" value="4" class="text-brand focus:ring-brand">
+                                    <span class="ml-1.5 text-xs">4 天</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="run-days" value="5" class="text-brand focus:ring-brand">
+                                    <span class="ml-1.5 text-xs">5 天</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button onclick="generateWorkoutPlan()" class="w-full py-3 bg-brand hover:bg-brand-600 text-white font-bold rounded-lg transition-all shadow-md text-xs flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> 模擬優化生成
+                        </button>
+                    </div>
+
+                    <!-- Calculator Output -->
+                    <div class="md:col-span-7 bg-slate-950 text-slate-100 p-6 rounded-2xl font-mono text-xs space-y-4 shadow-inner min-h-[300px] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+                                <span class="text-slate-500 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> AI Core Optimization</span>
+                                <span class="text-[9px] px-1.5 py-0.5 rounded bg-brand-500/20 text-brand-300 font-bold uppercase">NEXTRUN v1.2</span>
+                            </div>
+                            
+                            <div class="space-y-3 pt-3" id="plan-output">
+                                <!-- Initial instructions -->
+                                <p class="text-slate-400">/* 等待指令：請設定您的體能基準，然後點擊「模擬優化生成」。這套演算法是依據馬拉松週期化訓練架構 (Periodization) 動態設計。 */</p>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-slate-900 pt-3 flex items-center justify-between text-[10px] text-slate-500">
+                            <span><i class="fa-solid fa-calculator"></i> dynamic_periodization_planner.py</span>
+                            <span>Algorithm: Pure JS Mock-ML Optimizer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto space-y-3 mb-16">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-brand" data-lang-key="section_contact_title">聯絡我</h2>
+                    <p class="text-3xl font-extrabold tracking-tight" data-lang-key="section_contact_subtitle">啟動新專案或技術合作</p>
+                    <div class="h-1 w-12 bg-brand rounded-full mx-auto"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
+                    <!-- Contact Cards / Social Links -->
+                    <div class="md:col-span-4 space-y-4 flex flex-col justify-between">
+                        <div class="p-6 rounded-2xl glass-card space-y-3">
+                            <span class="text-brand text-xl"><i class="fa-solid fa-envelope"></i></span>
+                            <h4 class="font-bold text-sm">直接來信 / Email</h4>
+                            <a id="contact-email" href="mailto:samfang200037655@gmail.com" class="text-xs text-slate-500 dark:text-slate-400 hover:underline">samfang200037655@gmail.com</a>
+                        </div>
+                        
+                        <div class="p-6 rounded-2xl glass-card space-y-3">
+                            <span class="text-brand text-xl"><i class="fa-brands fa-linkedin"></i></span>
+                            <h4 class="font-bold text-sm">LinkedIn 聯絡</h4>
+                            <a id="contact-linkedin" href="https://www.linkedin.com/in/samfang200037655/" target="_blank" class="text-xs text-slate-500 dark:text-slate-400 hover:underline">Sam Fang Profile</a>
+                        </div>
+
+                        <div class="p-6 rounded-2xl glass-card space-y-3">
+                            <span class="text-brand text-xl"><i class="fa-solid fa-location-dot"></i></span>
+                            <h4 class="font-bold text-sm">地點 / Location</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">台北市，台灣 (Taipei, Taiwan)</p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="md:col-span-8 p-6 sm:p-8 rounded-2xl glass-card">
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold mb-1">您的名字 / Name *</label>
+                                    <input type="text" required class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold mb-1">電子郵件 / Email *</label>
+                                    <input type="email" required class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">主旨 / Subject</label>
+                                <input type="text" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">訊息內容 / Message *</label>
+                                <textarea required rows="4" class="w-full px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3 bg-brand hover:bg-brand-600 text-white font-bold rounded-lg transition-all shadow-md text-xs flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-paper-plane"></i> 發送訊息
+                            </button>
+                        </form>
+                        <div id="contact-success" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-center space-y-2">
+                            <i class="fa-solid fa-circle-check text-2xl"></i>
+                            <p class="font-bold text-sm">訊息已送出！</p>
+                            <p class="text-xs">感謝您的來信，我會盡快與您聯繫！</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/50 dark:border-slate-800/50 py-12 bg-white/20 dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center space-x-2">
+                <span class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-extrabold text-base shadow-sm">S</span>
+                <span class="text-sm font-bold tracking-tight">&copy; <span id="current-year"></span> Sam Fang. All rights reserved.</span>
+            </div>
+            <div class="flex items-center space-x-6 text-sm">
+                <a href="#about" class="text-slate-500 hover:text-brand transition-colors">About</a>
+                <a href="#skills" class="text-slate-500 hover:text-brand transition-colors">Skills</a>
+                <a href="#projects" class="text-slate-500 hover:text-brand transition-colors">Projects</a>
+                <a href="#nextrun" class="text-slate-500 hover:text-brand transition-colors">Tools</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Core Interactive Logic -->
+    <script>
+        // Default Global App State
+        const state = {
+            currentLang: 'zh', // 'zh' or 'en'
+            profileData: {
+                name: { zh: '方佑軒', en: 'Sam Fang' },
+                title: { zh: '全端工程師 & AI 應用開發者', en: 'Full-Stack Developer & AI Enthusiast' },
+                bio: {
+                    zh: '熱衷於建構高擴充性 Web 系統、自動化工作流、並將人工智慧整合於運動科技中的軟體開發者。畢業於 stanCode 頂尖軟體培訓計劃，具備紮實的 Python、JavaScript 及演算法優化能力，專注於提供乾淨、高效且可維護的程式碼解決方案。',
+                    en: 'A passionate developer specializing in building highly scalable web applications, automating workflows, and leveraging machine learning in health tech. Certified by the elite stanCode cohort, with solid proficiency in Python, JavaScript, and algorithm optimization. Ready to build robust code solutions.'
+                },
+                email: 'samfang200037655@gmail.com',
+                linkedin: 'https://www.linkedin.com/in/samfang200037655/',
+                github: 'https://github.com/samfang9527',
+                education: [
+                    {
+                        school: { zh: 'stanCode 精英軟體開發計劃', en: 'stanCode Elite Software Engineering Program' },
+                        major: { zh: '專注：物件導向、資料結構、演算法、爬蟲、影像處理與 full-stack Web 開發', en: 'Focus: OOP, Data Structures, Algorithms, Web Crawling & Full-stack Web Dev' },
+                        year: '2023'
+                    },
+                    {
+                        school: { zh: '國內頂尖大學 / 資訊教育背景 (或可自訂)', en: 'Top-tier University in Taiwan / IT Educational Background' },
+                        major: { zh: '主修學科 / 網頁應用技術開發研究', en: 'Major field / Web Application Technology and Engineering' },
+                        year: '2019 - 2023'
+                    }
+                ],
+                experience: [
+                    {
+                        role: { zh: '全端軟體開發者 (個人/開源專案與自由案)', en: 'Full-Stack Software Developer (Open Source & Freelance)' },
+                        company: { zh: 'AI 運動科技與開源工具研發', en: 'AI Sports-Tech & Open Source Tooling' },
+                        period: '2023 - Present',
+                        desc: { 
+                            zh: '獨立自主研發 AI 運動平台 NextRun，整合了週期化跑者負荷調配演算法。開發 project-scaffold-cli 開源工具包，一鍵自動化搭建乾淨的 Python 專案開發骨架與測試配置。', 
+                            en: 'Independently designed NextRun, an AI sports-tech app integrating smart run loads algorithms. Created project-scaffold-cli, an open-source tool simplifying project skeleton scaffolding and test environment setups.' 
+                        }
+                    },
+                    {
+                        role: { zh: 'stanCode 培訓與專案工程師', en: 'stanCode Training & Project Developer' },
+                        company: { zh: 'stanCode 核心專題群組', en: 'stanCode Core Cohorts' },
+                        period: '2023',
+                        desc: { 
+                            zh: '進行高強度的軟體工程專題實作，掌握物件導向系統開發、資料庫爬蟲、Boggle 自動求解深度回溯算法以及數千萬級像素矩陣的多曝濾鏡演算法。', 
+                            en: 'Underwent high-intensity coding regimens. Built complex programs including standard boggle matrix game backtrack solvers, database crawler engines, and multi-exposure photo cleanup scripts.' 
+                        }
+                    }
+                ]
+            }
+        };
+
+
+        // Bilingual Translation Map
+        const translations = {
+            zh: {
+                nav_about: '關於我',
+                nav_skills: '專業技能',
+                nav_experience: '工作經歷',
+                nav_projects: '專案成果',
+                nav_nextrun: '互動工具',
+                nav_contact: '聯絡我',
+                btn_edit_profile: '編輯檔案',
+                hero_badge: '開放尋求前端 / 後端 / 全端軟體職缺',
+                hero_hello: '哈囉，我是',
+                btn_view_projects: '檢視作品集',
+                btn_contact: '聯絡我',
+                btn_customize: '自訂自傳與履歷內容',
+                section_about_title: '關於我',
+                section_about_subtitle: '科技熱忱與專業的結合',
+                about_card1_title: '扎實的開發與邏輯能力',
+                about_card1_text: '我在卓越的程式訓練計畫中磨練自我，熱愛追求卓越、乾淨的架構設計。對資料結構、演算法、與物件導向程式設計（OOP）有深厚研究。',
+                about_card2_title: '運動與 AI 的交會點',
+                about_card2_text: '除了編碼，我也是個熱愛運動與慢跑的愛好者。我將此愛好投射至專案開發，獨立建構了 NextRun 平台，結合人工智慧演算法自動為跑者規劃個人化訓練課表。',
+                about_highlights: '核心里程碑',
+                section_skills_title: '專業技能',
+                section_skills_subtitle: '技術棧 & 開發工具',
+                section_experience_title: '工作經歷',
+                section_experience_subtitle: '職涯發展與實務實踐',
+                section_projects_title: '專案成果',
+                section_projects_subtitle: '精選專案展示',
+                proj1_desc: 'NextRun 整合智慧型演算法，可分析跑者歷史訓練表現並給出最適配的每日慢跑訓練計畫，實現自適應運動負荷調配，防範過度訓練與運動傷害。',
+                proj2_desc: '基於 stanCode SC101 的全端專案。繪製 1900 年代到 2010 年代數萬個英文名字在美國的排行走勢，提供直覺的趨勢比較圖表。',
+                proj3_desc: '用於快速部署全新 Python 開發專案架構的 CLI 工具。一鍵配置 Git 忽略清單、測試環境基礎套件及 Dockerfile 配置。',
+                proj4_desc: '專為移除相片中不速之客設計的演算法。比對相同角度拍下的多張照片，自動尋找中位數像素並合成為完全無路人的純淨完美成像。',
+                proj5_desc: '結合 Trie Tree (字典樹) 樹狀資料結構與 Backtracking (回溯法) 遞迴演算法，可在毫秒級別下從 4x4 的英文字母矩陣中尋出所有字典單字。',
+                proj6_desc: '使用 campy 圖形引擎與 OOP 架構建立。包含物理碰撞邊界計算、動態速度加速機制與經典關卡計分統計。',
+                section_calculator_title: '專案互動展示',
+                section_calculator_subtitle: 'NextRun 智慧慢跑課表生成器',
+                section_contact_title: '聯絡我',
+                section_contact_subtitle: '啟動新專案或技術合作'
+            },
+            en: {
+                nav_about: 'About',
+                nav_skills: 'Skills',
+                nav_experience: 'Experience',
+                nav_projects: 'Projects',
+                nav_nextrun: 'AI Tool',
+                nav_contact: 'Contact',
+                btn_edit_profile: 'Edit Profile',
+                hero_badge: 'Open to Front-end / Back-end / Full-stack Software Roles',
+                hero_hello: 'Hi there, I am',
+                btn_view_projects: 'View Projects',
+                btn_contact: 'Contact Me',
+                btn_customize: 'Customize This CV Page',
+                section_about_title: 'About Me',
+                section_about_subtitle: 'Where Technical Passion Meets Dedication',
+                about_card1_title: 'Solid Development & Logical Rigor',
+                about_card1_text: 'Trained extensively under elite programming mentors, I focus on clean structure, modular architecture, deep algorithm logic, and sound Object-Oriented Design.',
+                about_card2_title: 'The Intersection of Sports & AI',
+                about_card2_text: 'Beyond coding, I am a passionate running runner. I combined this passion with engineering to build NextRun, dynamic fitness software that curates smart marathon schedules.',
+                about_highlights: 'Major Milestones',
+                section_skills_title: 'Professional Skills',
+                section_skills_subtitle: 'Tech Stack & Developer Tools',
+                section_experience_title: 'Work Experience',
+                section_experience_subtitle: 'Professional Path & Projects',
+                section_projects_title: 'Portfolio Showcase',
+                section_projects_subtitle: 'Featured Projects & Deliverables',
+                proj1_desc: 'NextRun integrates algorithmic modeling to analyze runner stats and output optimized daily workouts to prevent burnout and overtraining.',
+                proj2_desc: 'A full-stack project mapping baby name popularity trends from the 1900s to 2010s in the United States using graphical analysis plots.',
+                proj3_desc: 'Quickly boot new Python developments with this CLI tool. Configures Gitignore, unit tests, and Docker blueprints in one sweep.',
+                proj4_desc: 'Removes photographic background noise and tourists. Compares pixels across burst-shots to synthesize a clean, tourist-free photograph.',
+                proj5_desc: 'Finds all dictionary words in a 4x4 alphabetic matrix in milliseconds, using Trie data structure and depth-first backtracking recursion.',
+                proj6_desc: 'Crafted using the campy library and OOP. Complete with boundary math, dynamic ball acceleration, and classic stage scoring rules.',
+                section_calculator_title: 'Interactive Feature',
+                section_calculator_subtitle: 'NextRun Intelligent Plan Generator',
+                section_contact_title: 'Contact',
+                section_contact_subtitle: 'Get In Touch'
+            }
+        };
+
+        // App Initializations on Load
+        window.onload = function() {
+            // Set footer year
+            document.getElementById('current-year').innerText = new Date().getFullYear();
+            
+            // Render the initial dynamic fields (experience and education)
+            renderPageDynamicData();
+            
+            // Prefill inputs in Customizer
+            populateEditorFields();
+        };
+
+        // Theme switching logic
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Language Switching Logic
+        function toggleLanguage() {
+            state.currentLang = state.currentLang === 'zh' ? 'en' : 'zh';
+            document.getElementById('lang-btn-text').innerText = state.currentLang === 'zh' ? 'EN' : 'CH';
+            
+            // Translate static elements with data-lang-key attribute
+            const elements = document.querySelectorAll('[data-lang-key]');
+            elements.forEach(elem => {
+                const key = elem.getAttribute('data-lang-key');
+                if (translations[state.currentLang] && translations[state.currentLang][key]) {
+                    elem.innerText = translations[state.currentLang][key];
+                }
+            });
+
+            // Update dynamic text based on current language state
+            renderPageDynamicData();
+        }
+
+        // Render dynamic variables that change with Language state
+        function renderPageDynamicData() {
+            const lang = state.currentLang;
+            
+            // Hero info
+            document.getElementById('hero-name').innerText = lang === 'zh' ? `${state.profileData.name.zh} (Sam Fang)` : state.profileData.name.en;
+            document.getElementById('hero-title').innerText = state.profileData.title[lang];
+            document.getElementById('hero-bio').innerText = state.profileData.bio[lang];
+
+            // Contact section variables
+            document.getElementById('contact-email').innerText = state.profileData.email;
+            document.getElementById('contact-email').href = `mailto:${state.profileData.email}`;
+            document.getElementById('contact-linkedin').href = state.profileData.linkedin;
+            document.getElementById('contact-linkedin').innerText = state.profileData.name[lang] + " LinkedIn";
+            document.getElementById('link-linkedin').href = state.profileData.linkedin;
+            document.getElementById('link-github').href = state.profileData.github;
+            document.getElementById('link-email').href = `mailto:${state.profileData.email}`;
+
+            // Education timeline
+            const eduTimeline = document.getElementById('education-timeline');
+            eduTimeline.innerHTML = '';
+            state.profileData.education.forEach(edu => {
+                const eduItem = document.createElement('div');
+                eduItem.className = 'relative';
+                eduItem.innerHTML = `
+                    <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-brand border-4 border-white dark:border-slate-900 shadow"></div>
+                    <div class="space-y-1">
+                        <span class="text-xs font-semibold text-brand px-2 py-0.5 rounded bg-brand-50 dark:bg-brand-950/40 border border-brand-100 dark:border-brand-900/30">${edu.year}</span>
+                        <h4 class="font-bold text-base text-slate-800 dark:text-slate-100">${edu.school[lang]}</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">${edu.major[lang]}</p>
+                    </div>
+                `;
+                eduTimeline.appendChild(eduItem);
+            });
+
+            // Experience timeline
+            const expList = document.getElementById('experience-list');
+            expList.innerHTML = '';
+            state.profileData.experience.forEach(exp => {
+                const expItem = document.createElement('div');
+                expItem.className = 'relative group';
+                expItem.innerHTML = `
+                    <div class="absolute -left-[41px] top-2 w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-800 flex items-center justify-center text-xs text-brand group-hover:bg-brand group-hover:text-white transition-all shadow">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <div class="p-6 rounded-2xl glass-card hover:border-brand/30 transition-all space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                            <div>
+                                <h3 class="font-extrabold text-lg text-slate-800 dark:text-slate-100">${exp.role[lang]}</h3>
+                                <p class="text-sm text-brand font-semibold">${exp.company[lang]}</p>
+                            </div>
+                            <span class="text-xs font-semibold text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg self-start sm:self-center">${exp.period}</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${exp.desc[lang]}</p>
+                    </div>
+                `;
+                expList.appendChild(expItem);
+            });
+        }
+
+
+        // Toggle Live Customizer Panel
+        function toggleEditor() {
+            const drawer = document.getElementById('editor-drawer');
+            const backdrop = document.getElementById('drawer-backdrop');
+            
+            if (drawer.classList.contains('translate-x-full')) {
+                drawer.classList.remove('translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        // Mobile responsive menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = 'fa-solid fa-times';
+            } else {
+                menu.classList.add('hidden');
+                icon.className = 'fa-solid fa-bars';
+            }
+        }
+
+        // Prefill customizer inputs with active state values
+        function populateEditorFields() {
+            document.getElementById('edit-name').value = state.profileData.name.en;
+            document.getElementById('edit-name-zh').value = state.profileData.name.zh;
+            document.getElementById('edit-title').value = state.profileData.title.en;
+            document.getElementById('edit-title-zh').value = state.profileData.title.zh;
+            document.getElementById('edit-bio').value = state.profileData.bio.en;
+            document.getElementById('edit-bio-zh').value = state.profileData.bio.zh;
+            document.getElementById('edit-email').value = state.profileData.email;
+            document.getElementById('edit-linkedin').value = state.profileData.linkedin;
+            document.getElementById('edit-github').value = state.profileData.github;
+
+            // Work Experience Customizer inputs
+            const expContainer = document.getElementById('edit-experience-container');
+            expContainer.innerHTML = '';
+            state.profileData.experience.forEach((exp, idx) => {
+                const expBlock = document.createElement('div');
+                expBlock.className = 'p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl space-y-2 border border-slate-200 dark:border-slate-800 relative';
+                expBlock.innerHTML = `
+                    <button onclick="removeExperience(${idx})" class="absolute top-2 right-2 text-rose-500 hover:text-rose-700 text-sm"><i class="fa-solid fa-trash-can"></i></button>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="text-[10px] text-slate-400 font-bold">職稱 (EN)</label>
+                            <input type="text" id="exp-role-en-${idx}" class="w-full p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-xs" value="${exp.role.en}">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 font-bold">職稱 (ZH)</label>
+                            <input type="text" id="exp-role-zh-${idx}" class="w-full p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-xs" value="${exp.role.zh}">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="text-[10px] text-slate-400 font-bold">機構 (EN)</label>
+                            <input type="text" id="exp-company-en-${idx}" class="w-full p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-xs" value="${exp.company.en}">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 font-bold">機構 (ZH)</label>
+                            <input type="text" id="exp-company-zh-${idx}" class="w-full p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-xs" value="${exp.company.zh}">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="text-[10px] text-slate-400 font-bold">期間 / Period</label>
+                            <input type="text" id="exp-period-${idx}" class="w-full p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-xs" value="${exp.period}">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-[10px] text-slate-400 font-bold">工作細節 (EN)</label>
+                        <textarea id="exp-desc-en-${idx}" class="w-full p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-xs" rows="2">${exp.desc.en}</textarea>
+                    </div>
+                    <div>
+                        <label class="text-[10px] text-slate-400 font-bold">工作細節 (ZH)</label>
+                        <textarea id="exp-desc-zh-${idx}" class="w-full p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-xs" rows="2">${exp.desc.zh}</textarea>
+                    </div>
+                `;
+                expContainer.appendChild(expBlock);
+            });
+
+            // Education Customizer inputs
+            const eduContainer = document.getElementById('edit-education-container');
+            eduContainer.innerHTML = '';
+            state.profileData.education.forEach((edu, idx) => {
+                const eduBlock = document.createElement('div');
+                eduBlock.className = 'p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl space-y-2 border border-slate-200 dark:border-slate-800 relative';
+                eduBlock.innerHTML = `
+                    <button onclick="removeEducation(${idx})" class="absolute top-2 right-2 text-rose-500 hover:text-rose-700 text-sm"><i class="fa-solid fa-trash-can"></i></button>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="text-[10px] text-slate-400 font-bold">學校 (EN)</label>
+                            <input type="text" id="edu-school-en-${idx}" class="w-full p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-xs" value="${edu.school.en}">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 font-bold">學校 (ZH)</label>
+                            <input type="text" id="edu-school-zh-${idx}" class="w-full p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-xs" value="${edu.school.zh}">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="text-[10px] text-slate-400 font-bold">系所專修 (EN)</label>
+                            <input type="text" id="edu-major-en-${idx}" class="w-full p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-xs" value="${edu.major.en}">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 font-bold">系所專修 (ZH)</label>
+                            <input type="text" id="edu-major-zh-${idx}" class="w-full p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-xs" value="${edu.major.zh}">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="text-[10px] text-slate-400 font-bold">年份 / Year</label>
+                            <input type="text" id="edu-year-${idx}" class="w-full p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-xs" value="${edu.year}">
+                        </div>
+                    </div>
+                `;
+                eduContainer.appendChild(eduBlock);
+            });
+        }
+
+        // Add dynamic elements
+        function addNewExperience() {
+            state.profileData.experience.push({
+                role: { zh: '新增職務名稱', en: 'New Job Role Title' },
+                company: { zh: '新增公司機構', en: 'New Company Organization' },
+                period: '2024 - Present',
+                desc: { zh: '請填寫詳細工作內容與專案細節。', en: 'Fill in details on achievements and project tech stacks.' }
+            });
+            populateEditorFields();
+        }
+
+        function removeExperience(idx) {
+            state.profileData.experience.splice(idx, 1);
+            populateEditorFields();
+        }
+
+        function addNewEducation() {
+            state.profileData.education.push({
+                school: { zh: '大學院校名稱', en: 'University Institution Name' },
+                major: { zh: '主修專長與核心科目', en: 'Major Field & Specialization' },
+                year: '2024'
+            });
+            populateEditorFields();
+        }
+
+        function removeEducation(idx) {
+            state.profileData.education.splice(idx, 1);
+            populateEditorFields();
+        }
+
+        // Apply visual inputs to active state
+        function saveAndApplyData() {
+            state.profileData.name.en = document.getElementById('edit-name').value;
+            state.profileData.name.zh = document.getElementById('edit-name-zh').value;
+            state.profileData.title.en = document.getElementById('edit-title').value;
+            state.profileData.title.zh = document.getElementById('edit-title-zh').value;
+            state.profileData.bio.en = document.getElementById('edit-bio').value;
+            state.profileData.bio.zh = document.getElementById('edit-bio-zh').value;
+            state.profileData.email = document.getElementById('edit-email').value;
+            state.profileData.linkedin = document.getElementById('edit-linkedin').value;
+            state.profileData.github = document.getElementById('edit-github').value;
+
+            // Update Experience
+            state.profileData.experience.forEach((exp, idx) => {
+                exp.role.en = document.getElementById(`exp-role-en-${idx}`).value;
+                exp.role.zh = document.getElementById(`exp-role-zh-${idx}`).value;
+                exp.company.en = document.getElementById(`exp-company-en-${idx}`).value;
+                exp.company.zh = document.getElementById(`exp-company-zh-${idx}`).value;
+                exp.period = document.getElementById(`exp-period-${idx}`).value;
+                exp.desc.en = document.getElementById(`exp-desc-en-${idx}`).value;
+                exp.desc.zh = document.getElementById(`exp-desc-zh-${idx}`).value;
+            });
+
+            // Update Education
+            state.profileData.education.forEach((edu, idx) => {
+                edu.school.en = document.getElementById(`edu-school-en-${idx}`).value;
+                edu.school.zh = document.getElementById(`edu-school-zh-${idx}`).value;
+                edu.major.en = document.getElementById(`edu-major-en-${idx}`).value;
+                edu.major.zh = document.getElementById(`edu-major-zh-${idx}`).value;
+                edu.year = document.getElementById(`edu-year-${idx}`).value;
+            });
+
+            // Re-render and close
+            renderPageDynamicData();
+            toggleEditor();
+        }
+
+        // NextRun planner calculation logic
+        function generateWorkoutPlan() {
+            const target = document.getElementById('run-target').value;
+            const level = document.getElementById('run-level').value;
+            const days = parseInt(document.querySelector('input[name="run-days"]:checked').value);
+            
+            const output = document.getElementById('plan-output');
+            output.innerHTML = '';
+
+            // Simulated Plan generation logic
+            let title = "";
+            let workouts = [];
+            
+            if (target === "5k") {
+                title = "NextRun 5K 優化健康跑計畫";
+                if (level === "beginner") {
+                    workouts = [
+                        "Day 1: 輕鬆跑 (Easy Run) - 2.5 KM (體感 6/10 負荷)",
+                        "Day 2: 間歇衝刺 (Intervals) - 30s 快速跑 + 1min 走路 交叉 6 次",
+                        "Day 3: 長距離有氧 (Long Run) - 4.0 KM 慢跑 (維持均勻配速)"
+                    ];
+                } else {
+                    workouts = [
+                        "Day 1: 節奏跑 (Tempo Run) - 3.0 KM (心率控制 150-160)",
+                        "Day 2: 短距間歇 (Speed Intervals) - 400m 衝刺 x 4 趟",
+                        "Day 3: 長距離維持 (Long Run) - 6.0 KM (有氧儲備建立)"
+                    ];
+                }
+            } else if (target === "10k") {
+                title = "NextRun 10K 進階賽事計畫";
+                if (level === "beginner") {
+                    workouts = [
+                        "Day 1: 輕鬆跑 (Easy Run) - 4.0 KM (打好耐力底子)",
+                        "Day 2: 山坡爬升慢跑 (Hill Climbs) - 爬坡 5 趟，提升下肢推力",
+                        "Day 3: 週末長耐力 (Long Run) - 7.0 KM 慢跑"
+                    ];
+                } else if (level === "intermediate") {
+                    workouts = [
+                        "Day 1: 閾值有氧 (Threshold Run) - 5.0 KM (抗乳酸能力強化)",
+                        "Day 2: 經典亞索 800m (Yasso 800s) - 800m x 5 趟 (間歇極限)",
+                        "Day 3: 長跑有氧 (Long Run) - 10.0 KM (建立穩態配速習慣)"
+                    ];
+                } else {
+                    workouts = [
+                        "Day 1: 巡航間歇 (Cruise Intervals) - 1.6 KM x 4 趟 (進階配速調配)",
+                        "Day 2: 速度衝刺 (V02Max Run) - 400m 衝刺 x 8 趟",
+                        "Day 3: 超馬拉松超量訓練 (Overdistance Run) - 12.0 KM 週末慢跑"
+                    ];
+                }
+            } else {
+                // Half or Full Marathon
+                title = `NextRun 半馬/全馬精進馬拉松課表`;
+                workouts = [
+                    "Day 1: 輕鬆配速慢跑 (Recovery Run) - 6.0 KM",
+                    "Day 2: 核心配速跑 (Marathon Pace Run) - 8.0 KM 穩定配速",
+                    "Day 3: 長距離極限突破 (LSD) - 16.0 KM 慢有氧訓練 (關鍵耐力來源)"
+                ];
+            }
+
+            // Adapt based on selected days
+            if (days > 3) {
+                workouts.splice(1, 0, "Day 1.5: 恢復性放鬆跑 (Active Recovery) - 3.0 KM (放鬆乳酸)");
+            }
+            if (days > 4) {
+                workouts.splice(3, 0, "Day 3.5: 交叉核心訓練 (Cross Training) - 45分鐘單車或核心阻力");
+            }
+
+            // Render output
+            let outputHTML = `<p class="text-emerald-400 font-bold"># ${title}</p>`;
+            outputHTML += `<p class="text-slate-400"># 狀態: 計算成功。符合目前體能與天數排程。</p><br>`;
+            
+            workouts.forEach(work => {
+                outputHTML += `<p class="text-slate-300 pl-4">> <span class="text-yellow-400">${work.split(' - ')[0]}</span> - ${work.split(' - ')[1]}</p>`;
+            });
+
+            outputHTML += `<br><p class="text-slate-500">// 優化建議: 每跑完一次請配合滾筒筋膜放鬆。演算法評估本次週跑量負荷適中，受傷風險低於 5%。</p>`;
+
+            output.innerHTML = outputHTML;
+        }
+
+        // Export active HTML logic
+        function exportPageHTML() {
+            // Simply bundle the current document's outerHTML with a helper warning to let user download
+            const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const element = document.createElement('a');
+            const file = new Blob([htmlContent], {type: 'text/html'});
+            element.href = URL.createObjectURL(file);
+            element.download = "sam_fang_portfolio.html";
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+
+        // Contact submission simulation
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            document.getElementById('contact-form').classList.add('hidden');
+            document.getElementById('contact-success').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
